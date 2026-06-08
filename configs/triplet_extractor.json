@@ -1,0 +1,16 @@
+
+{
+  "name": "triplet_extractor",
+  "role": "Triplet Extractor",
+  "llm": "qwen2.5:14b",
+  "prompt_path": "prompts/triplet_extractor.txt",
+  "tool": "read_pdf_chunked", 
+  "tool_params": {                          
+    "path": "files/biomedical.pdf",
+    "chunk_size": 800,
+    "chunk_overlap": 500
+  },
+  "output_path": "outputs/triplet_extractor/all_inferred_relations.json",
+  "output_dir": "outputs/triplet_extractor", 
+  "log_dir": "outputs/triplet_extractor/logs" 
+}

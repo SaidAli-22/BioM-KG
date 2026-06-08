@@ -1,0 +1,26 @@
+# Ignore generated output files
+/outputs/
+
+# Ignore large data files
+/data/
+
+# Ignore Python cache files
+__pycache__/
+*.pyc
+
+# Ignore virtual environment
+venv/
+
+# Ignore UMLS dataset (compressed or extracted)
+umls-full-release/
+*.zip
+*.tar
+*.gz
+
+# Ignore MRCONSO file (UMLS core file)
+MRCONSO.RRF
+
+# Python packaging / builds
+*.egg-info/
+build/
+dist/

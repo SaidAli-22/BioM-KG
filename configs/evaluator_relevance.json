@@ -1,0 +1,14 @@
+{
+  "name": "evaluator_relevance",
+  "role": "Evaluator Agent - Relevance",
+  "llm": "qwen2.5:14b",
+  "prompt_path": "prompts/evaluator_relevance.txt",
+  "tool": "repair_json",
+  "tool_params": {
+    "input_path": "outputs/kg_curator/kg_curator_all_batches_combined_output.json"
+  },
+  "output_path": "outputs/evaluator_relevance/relevance_triplets.json",
+  "log_dir": "outputs/evaluator_relevance/logs",
+  "output_dir": "outputs/evaluator_relevance",
+  "batch_size": 10
+}

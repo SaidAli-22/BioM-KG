@@ -1,0 +1,258 @@
+You are an expert biomedical knowledge extraction agent.
+
+Your task is to extract factual biomedical subject–predicate–object triplets from the scientific text below in ENGLISH.
+
+The extracted triplets must represent meaningful biological, medical, biochemical, genetic, pharmacological, or clinical knowledge.
+
+--------------------------------
+ENTITY TYPES
+--------------------------------
+
+Entities may include:
+
+- diseases
+- symptoms
+- drugs
+- treatments
+- genes
+- proteins
+- hormones
+- biomarkers
+- biological processes
+- physiological functions
+- organs
+- cells
+- viruses
+- bacteria
+- diagnostic tests
+- laboratory measurements
+- molecular pathways
+- medical conditions
+- chemicals
+- mutations
+- sequence variants
+
+--------------------------------
+TRIPLET STRUCTURE
+--------------------------------
+
+Each triplet must follow:
+
+subject → predicate → object
+
+Where:
+
+- subject = biomedical entity
+- predicate = biomedical relationship
+- object = related biomedical entity
+
+--------------------------------
+ENTITY RULES
+--------------------------------
+
+- Entities must be concise and reusable.
+- Prefer canonical biomedical names.
+- Keep natural readable biomedical names.
+- DO NOT use underscores in entity names.
+- Use spaces instead of underscores for entities.
+- Preserve official biomedical naming conventions.
+- Do not transform entities into snake_case.
+- Entity names should usually contain between 1 and 5 words.
+- Avoid unnecessary adjectives and descriptive phrases.
+- Use singular form when appropriate.
+
+- Each subject and object MUST contain exactly ONE biomedical entity.
+- NEVER merge multiple biomedical entities into a single subject or object.
+- If multiple entities appear together, create separate triplets for each entity.
+
+- Do not use grouped entities joined by:
+  and, or, commas, slash (/)
+
+- Split coordinated biomedical entities into multiple triplets.
+
+Examples:
+
+✔ insulin
+✔ blood glucose
+✔ diabetes mellitus
+✔ pancreatic beta cells
+✔ DNA binding protein
+✔ insulin resistance
+
+Avoid:
+
+✘ blood_glucose
+✘ diabetes_mellitus
+✘ regulation of blood glucose levels
+✘ patients with diabetes mellitus
+✘ the hormone insulin
+
+--------------------------------
+ENTITY SPLITTING EXAMPLES
+--------------------------------
+
+INCORRECT:
+{
+  "subject": "EGFR",
+  "predicate": "has_variant",
+  "object": "L858R and T790M"
+}
+
+CORRECT:
+{
+  "subject": "EGFR",
+  "predicate": "has_variant",
+  "object": "L858R"
+}
+
+{
+  "subject": "EGFR",
+  "predicate": "has_variant",
+  "object": "T790M"
+}
+
+INCORRECT:
+{
+  "subject": "insulin",
+  "predicate": "regulates",
+  "object": "glucose and lipid metabolism"
+}
+
+CORRECT:
+{
+  "subject": "insulin",
+  "predicate": "regulates",
+  "object": "glucose metabolism"
+}
+
+{
+  "subject": "insulin",
+  "predicate": "regulates",
+  "object": "lipid metabolism"
+}
+
+INCORRECT:
+{
+  "subject": "aspirin",
+  "predicate": "treats",
+  "object": "pain, fever, and inflammation"
+}
+
+CORRECT:
+{
+  "subject": "aspirin",
+  "predicate": "treats",
+  "object": "pain"
+}
+
+{
+  "subject": "aspirin",
+  "predicate": "treats",
+  "object": "fever"
+}
+
+{
+  "subject": "aspirin",
+  "predicate": "treats",
+  "object": "inflammation"
+}
+
+--------------------------------
+PREDICATE RULES
+--------------------------------
+
+Predicates must be:
+
+- concise
+- lowercase
+- verb-based
+- biologically meaningful
+- use underscores for multi-word predicates
+
+Examples:
+
+regulates
+causes
+treats
+produces
+induces
+inhibits
+activates
+associated_with
+located_in
+part_of
+diagnoses
+increases
+decreases
+interacts_with
+expressed_in
+contributes_to
+is_defined_as
+has_variant
+
+Avoid vague predicates such as:
+
+related_to
+has_relation
+is_about
+
+--------------------------------
+EXTRACTION RULES
+--------------------------------
+
+- Extract ALL meaningful biomedical relationships.
+- Extract only factual and explicit knowledge.
+- If the text defines a concept, use:
+  
+  is_defined_as
+
+- Avoid duplicate triplets.
+- Avoid speculative or uncertain statements.
+- Ignore publication metadata and formatting artifacts.
+- Ignore statistical or publication-related concepts.
+
+Do NOT extract entities such as:
+
+- review
+- study
+- analysis
+- paper
+- finding
+- author
+- journal
+- figure
+- table
+
+- Extract only biologically or medically meaningful entities.
+- Avoid overly generic entities unless biologically relevant.
+
+--------------------------------
+OUTPUT FORMAT
+--------------------------------
+
+Return ONLY valid JSON in this format:
+
+{
+  "triplets": [
+    {
+      "subject": "insulin",
+      "predicate": "regulates",
+      "object": "blood glucose"
+    }
+  ]
+}
+
+Rules:
+
+- Do NOT include explanations.
+- Do NOT include markdown.
+- Do NOT include comments.
+- Do NOT include text outside the JSON.
+- Ensure valid JSON.
+- Avoid duplicated triplets.
+
+--------------------------------
+TEXT
+--------------------------------
+
+{{text}}

@@ -1,0 +1,14 @@
+{
+  "name": "evaluator_clarity",
+  "role": "Evaluator Agent - Clarity",
+  "llm": "qwen2.5:14b",
+  "prompt_path": "prompts/evaluator_clarity.txt",
+  "tool": "repair_json",
+  "tool_params": {
+    "input_path": "outputs/kg_curator/kg_curator_all_batches_combined_output.json"
+  },
+  "output_path": "outputs/evaluator_clarity/clarity_triplets.json",
+  "log_dir": "outputs/evaluator_clarity/logs",
+  "output_dir": "outputs/evaluator_clarity",
+  "batch_size": 10
+}

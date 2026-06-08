@@ -1,0 +1,21 @@
+{
+    "name": "kg_curator",
+    "role": "Knowledge Graph Curator",
+    "llm": "qwen2.5:14b", 
+    "embedding_model": "BAAI/bge-base-en-v1.5",
+
+    "labeler_prompt_path": "prompts/kg_curator.txt",
+    "target_kg_labels": [],
+    "default_label": "Review",
+
+    "neo4j_entity_embeddings_path": "outputs/triplet_matcher/embeddings/neo4j_entity_embeddings.npy",
+    "neo4j_entity_text_path": "outputs/triplet_matcher/embeddings/neo4j_entity_text.json",
+    "neo4j_relation_embeddings_path": "outputs/triplet_matcher/embeddings/neo4j_relation_embeddings.npy",
+    "neo4j_relation_text_path": "outputs/triplet_matcher/embeddings/neo4j_relation_text.json",
+    
+    "output_dir": "outputs/kg_curator",
+    "llm_log_dir": "outputs/kg_curator/llm_logs", 
+    "matcher_log_dir": "outputs/kg_curator/matcher_logs", 
+    "similarity_threshold": 0.70, 
+    "batch_size": 10
+}
